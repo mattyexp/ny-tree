@@ -166,7 +166,7 @@ footer button{font:inherit;background:none;border:0;color:inherit;cursor:pointer
 
 <script>
 /* ===== НАСТРОЙКИ ===== */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7eiDastltCTjONMTIr7mjmCkazklszxYjDauT4IhVW5-KrynU3wszK2PVzz_X4Xt9/exec";                       // ← вставь сюда URL веб-приложения Google Apps Script
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx171www6c_WWcKhGPhJRwazllkMFPDGVZoXYeoJVVJVkNQwigSaBtrEl4SkoNLcp62/exec";                       // ← вставь сюда URL веб-приложения Google Apps Script
 const VK_GROUP   = "https://vk.ru/sber_amb_cchb";
 const MAX_LEN    = 220;
 const MAX_SHOWN  = 40;                       // сколько последних шариков рисовать на ёлке
@@ -182,14 +182,14 @@ const UNI = {
 const MAIN = ["ВГУ","ВГУИТ","ЮЗГУ","БелГУ"];
 
 const SAMPLES = [
-  {ticket:"NY-101-0",university:"ВГУ",message:"Пусть сессия пройдёт как по маслу, а в новом году будет больше кофе, чем дедлайнов!"},
-  {ticket:"NY-214-1",university:"ВГУИТ",message:"Желаю всем технологам, чтобы в 2027 всё получалось с первой попытки — и в лаборатории, и в жизни."},
-  {ticket:"NY-327-2",university:"ЮЗГУ",message:"Юго-Западный привет! Пусть зима будет снежной, зачёты автоматом, а друзья рядом."},
-  {ticket:"NY-418-9",university:"БелГУ",message:"Белгородцы, с Новым годом! Тепла, добра и пятёрок. Пусть всё задуманное сбудется."},
-  {ticket:"NY-502-7",university:"ВГУ",message:"Воронеж, ты лучший! Желаю каждому студенту найти своё дело и людей, с которыми не страшно ничего."},
-  {ticket:"NY-633-4",university:"ЮЗГУ",message:"Пусть в новом году стипендия приходит вовремя, а будильник звонит чуть позже!"},
-  {ticket:"NY-745-8",university:"ВГУИТ",message:"Чтобы мандарины не кончались, а идеи для диплома приходили сами. С праздником!"},
-  {ticket:"NY-856-5",university:"БелГУ",message:"Всем, кто сейчас учится в праздники: вы справитесь. Отдохните, выдохните и загадайте желание."}
+  {ticket:"NY-15904-1",university:"ВГУ",message:"Пусть сессия пройдёт как по маслу, а в новом году будет больше кофе, чем дедлайнов!"},
+  {ticket:"NY-48291-0",university:"ВГУИТ",message:"Желаю всем технологам, чтобы в 2027 всё получалось с первой попытки — и в лаборатории, и в жизни."},
+  {ticket:"NY-73562-7",university:"ЮЗГУ",message:"Юго-Западный привет! Пусть зима будет снежной, зачёты автоматом, а друзья рядом."},
+  {ticket:"NY-20837-2",university:"БелГУ",message:"Белгородцы, с Новым годом! Тепла, добра и пятёрок. Пусть всё задуманное сбудется."},
+  {ticket:"NY-91450-3",university:"ВГУ",message:"Воронеж, ты лучший! Желаю каждому студенту найти своё дело и людей, с которыми не страшно ничего."},
+  {ticket:"NY-36718-9",university:"ЮЗГУ",message:"Пусть в новом году стипендия приходит вовремя, а будильник звонит чуть позже!"},
+  {ticket:"NY-62045-8",university:"ВГУИТ",message:"Чтобы мандарины не кончались, а идеи для диплома приходили сами. С праздником!"},
+  {ticket:"NY-84173-4",university:"БелГУ",message:"Всем, кто сейчас учится в праздники: вы справитесь. Отдохните, выдохните и загадайте желание."}
 ];
 
 let items = SCRIPT_URL ? [] : SAMPLES.slice(), cur = 0, loading = !!SCRIPT_URL;   // моки только если SCRIPT_URL пуст
@@ -319,7 +319,7 @@ modal.addEventListener("touchend",e=>{
 /* ---------- Форма и билеты ---------- */
 const params = new URLSearchParams(location.search);
 const rawTicket = (params.get("ticket")||"").trim().toUpperCase().slice(0,24);
-function validTicket(t){return /^NY-\d{3}-\d$/.test(t)}   // только формат; настоящая проверка — на сервере
+function validTicket(t){return /^NY-\d{5}-\d$/.test(t)}   // только формат; настоящая проверка — на сервере
 const ticket = validTicket(rawTicket) ? rawTicket : "";
 const badTicket = !!rawTicket && !ticket;
 const usedKey = "ny_used_tickets";
