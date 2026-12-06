@@ -32,6 +32,9 @@ section{margin-top:28px}
 .bar{height:6px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;width:0;border-radius:6px;background:var(--c);transition:width .8s ease}
 .other{text-align:center;font-size:13px;color:var(--mute);margin-top:8px}
+.treebox{position:relative}
+.tload{position:absolute;left:8%;right:8%;top:38%;z-index:2;padding:12px 16px;border-radius:14px;background:rgba(11,18,38,.55);border:1px solid var(--line);color:var(--ink);opacity:.9;pointer-events:none;animation:tw 2s ease-in-out infinite}
+.tload[hidden]{display:none}
 .badge{display:table;margin:0 auto 14px;padding:7px 16px;border-radius:999px;font-size:14px;text-align:center;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--mute);backdrop-filter:blur(4px)}
 .treewrap{margin-top:18px;text-align:center}
 .polas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 14px 14px;margin:6px -16px 0;-webkit-overflow-scrolling:touch}
@@ -127,6 +130,7 @@ footer button{font:inherit;background:none;border:0;color:inherit;cursor:pointer
 
   <section class="treewrap">
     <div class="treebox">
+      <div class="tload" id="tload" hidden></div>
       <svg id="tree" role="group" aria-label="Ёлка с шариками"></svg>
       <div style="margin-top:12px"><button class="btn ghost" id="rand">Открыть случайный шарик</button></div>
     </div>
@@ -188,7 +192,8 @@ const SAMPLES = [
   {ticket:"NY-856-5",university:"БелГУ",message:"Всем, кто сейчас учится в праздники: вы справитесь. Отдохните, выдохните и загадайте желание."}
 ];
 
-let items = SAMPLES.slice(), cur = 0, usingServer = false;
+let items = SCRIPT_URL ? [] : SAMPLES.slice(), cur = 0, loading = !!SCRIPT_URL;   // моки только если SCRIPT_URL пуст
+function setTload(t){ const e=$("#tload"); if(t){e.textContent=t;e.hidden=false}else e.hidden=true }
 const $ = s => document.querySelector(s);
 
 /* ---------- Битва вузов ---------- */
@@ -201,11 +206,11 @@ function renderBattle(){
     const d = document.createElement("div"); d.className="team"; d.style.setProperty("--c",UNI[k].c);
     d.innerHTML = '<b></b><div class="n"></div><div class="bar"><i></i></div>';
     d.querySelector("b").textContent = k;
-    d.querySelector(".n").textContent = cnt[k];
+    d.querySelector(".n").textContent = loading ? "..." : cnt[k];
     $("#battle").appendChild(d);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>d.querySelector("i").style.width = (cnt[k]/max*100)+"%"));
+    requestAnimationFrame(()=>requestAnimationFrame(()=>d.querySelector("i").style.width = (loading?0:cnt[k]/max*100)+"%"));
   });
-  $("#other").textContent = "Другие вузы: " + cnt["Другой вуз"] + " шар.";
+  $("#other").textContent = "Другие вузы: " + (loading ? "..." : cnt["Другой вуз"] + " шар.");
 }
 
 /* ---------- Ёлка ---------- */
@@ -299,7 +304,7 @@ function step(d){
 }
 $("#next").onclick=()=>step(1); $("#prev").onclick=()=>step(-1);
 $("#close").onclick=closeBall; $("#back").onclick=closeBall;
-$("#rand").onclick=()=>openBall(Math.floor(Math.random()*items.length));
+$("#rand").onclick=()=>items.length&&openBall(Math.floor(Math.random()*items.length));
 document.addEventListener("keydown",e=>{
   if(!modal.classList.contains("show")) return;
   if(e.key==="ArrowRight") step(1); else if(e.key==="ArrowLeft") step(-1); else if(e.key==="Escape") closeBall();
@@ -356,6 +361,13 @@ function renderJoin(){
   $("#send").onclick = submit;
 }
 
+function showSuccess(){
+  const box = $("#join"); box.className = "panel center"; box.innerHTML = "<p></p><p style='margin-top:10px'></p>";
+  const p = box.querySelectorAll("p");
+  p[0].textContent = "Готово! Твой билет #" + ticket + " зарегистрирован в розыгрыше 🎄";
+  p[1].textContent = "Сам шарик загорится на общей ёлке в течение пары часов после быстрой проверки модератором. Не удаляй переписку с ботом в ВК — туда мы напишем в случае победы!";
+}
+
 async function submit(){
   const msgEl = $("#msg"), btn = $("#send");
   const university = document.querySelector('input[name=uni]:checked').value;
@@ -373,7 +385,7 @@ async function submit(){
     const r = await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
       body:JSON.stringify({ticket,university,message})});
     const d = await r.json();
-    if(d.status==="ok"){ setUsed(ticket); msgEl.textContent="Готово! Шарик появится на ёлке после проверки модератором."; setTimeout(renderJoin,2200); }
+    if(d.status==="ok"){ setUsed(ticket); showSuccess(); }
     else if(d.status==="invalid_ticket"){
       msgEl.textContent="Недействительный номер билета. Получи свою персональную ссылку в нашем боте ВКонтакте! ";
       const a=document.createElement("a"); a.href=VK_GROUP; a.target="_blank"; a.rel="noopener"; a.style.color="#ffe19a"; a.textContent="Открыть группу";
@@ -389,10 +401,15 @@ async function submit(){
 /* ---------- Загрузка данных ---------- */
 async function load(){
   if(!SCRIPT_URL) return;
+  let err = false;
   try{
     const r = await fetch(SCRIPT_URL); const d = await r.json();
-    if(Array.isArray(d)){ items = d.map(x=>({ticket:String(x.ticket),university:String(x.university),message:String(x.message)})); usingServer=true; }
-  }catch(e){ /* оставляем тестовые поздравления */ }
+    if(!Array.isArray(d)) throw new Error("bad data");
+    items = d.map(x=>({ticket:String(x.ticket),university:String(x.university),message:String(x.message)}));
+  }catch(e){ err = true; }
+  if(err){ setTload("Не удалось загрузить ёлку. Обнови страницу ✨"); return; }   // счётчики остаются «...»
+  loading = false; $("#rand").disabled = !items.length;
+  setTload(items.length ? "" : "Пока на ёлке нет шариков — повесь первый! 🎄");
   renderBattle(); renderTree();
 }
 
@@ -415,6 +432,7 @@ async function load(){
   tick();
 })();
 
+if(loading){ setTload("Загружаем огоньки с ёлки... ✨"); $("#rand").disabled = true; }
 renderBattle(); renderTree(); renderJoin(); load();
 </script>
 </body>
