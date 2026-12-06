@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Новогодняя ёлка студентов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marmelad&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#0b1226;--bg2:#1a2147;--bg3:#2b2a5c;--ink:#f3eefc;--mute:#a9a8cf;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);
+  --vgu:#2f6bff;--vguit:#16b26a;--yugzu:#e0243f;--belgu:#9b5cf0;--other:#f2b33d;--c:#f2b33d;
+  --paper:#fbf1d7;--paper-ink:#3b2a1a;
+  font-family:'Marmelad',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg1)}
+body{min-height:100vh;color:var(--ink);background:linear-gradient(180deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:clamp(28px,7vw,44px);text-align:center;line-height:1.1;letter-spacing:.01em}
+.sub{text-align:center;color:var(--mute);margin:10px auto 0;max-width:34em}
+h2{font-size:20px;margin-bottom:12px}
+section{margin-top:28px}
+.battle{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.battle{grid-template-columns:repeat(4,1fr)}}
+.team{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.team b{display:block;font-size:15px}
+.team .n{font-size:30px;line-height:1.2}
+.bar{height:6px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;border-radius:6px;background:var(--c);transition:width .8s ease}
+.other{text-align:center;font-size:13px;color:var(--mute);margin-top:8px}
+.badge{display:table;margin:0 auto 14px;padding:7px 16px;border-radius:999px;font-size:14px;text-align:center;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--mute);backdrop-filter:blur(4px)}
+.treewrap{margin-top:18px;text-align:center}
+.polas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 14px 14px;margin:6px -16px 0;-webkit-overflow-scrolling:touch}
+.pola{flex:0 0 150px;scroll-snap-align:center;background:#fffaf0;padding:9px 9px 12px;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.45);color:var(--paper-ink)}
+.pola:nth-child(1){transform:rotate(-4deg)}.pola:nth-child(2){transform:rotate(3deg)}.pola:nth-child(3){transform:rotate(-2deg)}
+.ph{position:relative;aspect-ratio:1;border-radius:2px;overflow:hidden;background:linear-gradient(135deg,#2b2a5c,#136148);display:flex;align-items:center;justify-content:center;font-size:46px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pola figcaption{font-family:'Caveat',cursive;font-size:19px;line-height:1.15;margin-top:8px;text-align:center;overflow-wrap:anywhere}
+@media(min-width:1000px){
+  .treewrap{width:980px;margin-left:50%;transform:translateX(-50%);display:grid;grid-template-columns:190px 1fr 190px;grid-template-rows:repeat(3,1fr);align-items:center}
+  .treebox{grid-column:2;grid-row:1/4}
+  .polas{display:contents}
+  .pola{flex:none;width:170px}
+  .pola:nth-child(1){grid-column:1;grid-row:1;justify-self:end}
+  .pola:nth-child(2){grid-column:3;grid-row:2;justify-self:start}
+  .pola:nth-child(3){grid-column:1;grid-row:3;justify-self:end}
+}
+#tree{width:100%;max-width:520px;height:auto;max-height:90vh;overflow:visible}
+.ball{cursor:pointer;outline:none}
+.ball circle.b{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.ball:hover circle.b,.ball:focus-visible circle.b{transform:scale(1.25)}
+.ball:focus-visible circle.ring{stroke:#fff;stroke-width:2}
+.ball circle.ring{fill:none}
+@keyframes tw{0%,100%{opacity:.75}50%{opacity:1}}
+.ball .glow{animation:tw 3s ease-in-out infinite}
+.btn{font:inherit;color:#fff;border:0;border-radius:14px;padding:13px 20px;font-size:16px;cursor:pointer;background:linear-gradient(135deg,#e0243f,#f2603d);box-shadow:0 6px 20px rgba(224,36,63,.35);text-decoration:none;display:inline-block}
+.btn.ghost{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.btn:focus-visible,.nav button:focus-visible,#close:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:default}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.ticket{font-size:18px;margin-bottom:14px}
+.ticket span{background:var(--other);color:#2b1b00;padding:3px 10px;border-radius:10px;margin-left:6px}
+fieldset{border:0;padding:0;margin-bottom:14px}
+legend{margin-bottom:8px;color:var(--mute)}
+.unis{display:flex;flex-wrap:wrap;gap:8px}
+.unis label{cursor:pointer}
+.unis input{position:absolute;opacity:0}
+.unis span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.unis span:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.unis input:checked+span{border-color:var(--c);background:rgba(255,255,255,.14)}
+.unis input:focus-visible+span{outline:3px solid #fff}
+textarea{width:100%;min-height:110px;resize:vertical;font:inherit;font-size:16px;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:12px}
+.count{text-align:right;font-size:13px;color:var(--mute);margin:4px 0 14px}
+.msg{margin-top:12px;min-height:1.3em}
+footer{position:relative;z-index:1;text-align:center;padding:20px 16px 30px;font-size:11px;color:rgba(255,255,255,.35)}
+footer button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;text-decoration:underline}
+.center{text-align:center}
+.center .btn{margin-top:14px}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;touch-action:pan-y}
+#modal.show{display:flex}
+#modal .back{position:absolute;inset:0;background:rgba(5,8,20,.82);opacity:0;transition:opacity .4s}
+#modal.go .back{opacity:1}
+.stage{position:relative;width:min(92vw,340px);display:flex;flex-direction:column;align-items:center;gap:20px}
+.orb{position:relative;width:100%;height:380px}
+.half{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff9,var(--c) 38%,color-mix(in srgb,var(--c) 45%,#000) 100%);
+  box-shadow:0 0 50px var(--c);transition:transform .8s cubic-bezier(.2,.9,.25,1),opacity .6s,background .4s;transform:scale(.3);opacity:0}
+.half.t{clip-path:inset(0 0 50% 0)}
+.half.b{clip-path:inset(50% 0 0 0)}
+#modal.go .half{transform:scale(1.15);opacity:1}
+#modal.open .half.t{transform:translateY(-150px) rotate(-14deg) scale(.8);opacity:.9}
+#modal.open .half.b{transform:translateY(150px) rotate(14deg) scale(.8);opacity:.9}
+.cap{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#ffe9a8;transition:opacity .3s}
+#modal.open .cap{opacity:0}
+.note{max-width:100%;position:absolute;left:50%;top:50%;width:100%;min-height:200px;transform:translate(-50%,-50%) scale(.6) rotate(-3deg);opacity:0;z-index:2;
+  background:var(--paper);color:var(--paper-ink);border-radius:6px;padding:26px 22px 18px;box-shadow:0 18px 50px rgba(0,0,0,.5);
+  background-image:repeating-linear-gradient(transparent 0 31px,rgba(120,90,50,.18) 31px 32px);transition:transform .7s .25s cubic-bezier(.2,1,.3,1),opacity .4s .25s}
+#modal.open .note{transform:translate(-50%,-50%) scale(1) rotate(-1.2deg);opacity:1}
+.note:before{content:"";position:absolute;top:-8px;left:50%;width:46px;height:16px;margin-left:-23px;background:var(--c);opacity:.85;border-radius:2px}
+.note p{font-family:'Caveat',cursive;font-size:26px;line-height:32px;font-weight:500;overflow-wrap:anywhere;word-break:break-word;hyphens:auto;transition:opacity .2s}
+.note small{display:block;overflow-wrap:anywhere;margin-top:14px;text-align:right;font-size:14px;color:color-mix(in srgb,var(--c) 70%,#3b2a1a);transition:opacity .2s}
+.note.sw p,.note.sw small{opacity:0}
+.nav{display:flex;gap:12px;width:100%;justify-content:center;align-items:center}
+.nav button{font:inherit;font-size:17px;color:#fff;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 18px;min-width:116px;cursor:pointer}
+.nav .pos{color:var(--mute);font-size:14px;min-width:54px;text-align:center}
+#close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:#fff;font-size:20px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <div class="badge">🎄 Спецпроект амбассадоров Сбера • Черноземье</div>
+  <h1>Новогодняя ёлка студентов</h1>
+  <p class="sub">Каждый шарик — тёплое поздравление от студента. Нажми на шарик и прочитай записку.</p>
+
+  <section aria-labelledby="bt"><h2 id="bt">Битва вузов</h2>
+    <div class="battle" id="battle"></div>
+    <div class="other" id="other"></div>
+  </section>
+
+  <section class="treewrap">
+    <div class="treebox">
+      <svg id="tree" role="group" aria-label="Ёлка с шариками"></svg>
+      <div style="margin-top:12px"><button class="btn ghost" id="rand">Открыть случайный шарик</button></div>
+    </div>
+    <div class="polas">
+      <figure class="pola"><div class="ph">🐱<img src="cat1.jpg" alt="СберКот" onerror="this.remove()"></div><figcaption>Готовимся к сессии и чудесам</figcaption></figure>
+      <figure class="pola"><div class="ph">🎄<img src="cat2.jpg" alt="СберКот" onerror="this.remove()"></div><figcaption>Воронеж • Курск • Белгород</figcaption></figure>
+      <figure class="pola"><div class="ph">✨<img src="cat3.jpg" alt="СберКот" onerror="this.remove()"></div><figcaption>Загадай желание на 2027-й</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="join" class="panel" aria-live="polite"></section>
+</main>
+
+<footer>
+  <p style="margin-bottom:8px">Неофициальная праздничная инициатива студентов-амбассадоров</p>
+  <button id="testBtn" type="button">[Тест: войти с билетом #NY-999]</button>
+</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Поздравление">
+  <div class="back" id="back"></div>
+  <button id="close" aria-label="Закрыть">✕</button>
+  <div class="stage">
+    <div class="orb">
+      <div class="half t"></div><div class="half b"></div><div class="cap"></div>
+      <div class="note" id="note"><p id="nt"></p><small id="ns"></small></div>
+    </div>
+    <div class="nav">
+      <button id="prev" type="button">← Назад</button>
+      <span class="pos" id="pos"></span>
+      <button id="next" type="button">Вперёд →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== НАСТРОЙКИ ===== */
+const SCRIPT_URL = "";                       // ← вставь сюда URL веб-приложения Google Apps Script
+const VK_GROUP   = "https://vk.com/your_group";
+const MAX_LEN    = 220;
+const MAX_SHOWN  = 40;                       // сколько последних шариков рисовать на ёлке
+/* ===================== */
+
+const UNI = {
+  "ВГУ":{c:"#2f6bff",f:"#9fc0ff"},
+  "ВГУИТ":{c:"#16b26a",f:"#8fe6bb"},
+  "ЮЗГУ":{c:"#e0243f",f:"#ff9aa9"},
+  "БелГУ":{c:"#9b5cf0",f:"#d3b4ff"},
+  "Другой вуз":{c:"#f2b33d",f:"#ffe19a"}
+};
+const MAIN = ["ВГУ","ВГУИТ","ЮЗГУ","БелГУ"];
+
+const SAMPLES = [
+  {ticket:"NY-101-0",university:"ВГУ",message:"Пусть сессия пройдёт как по маслу, а в новом году будет больше кофе, чем дедлайнов!"},
+  {ticket:"NY-214-1",university:"ВГУИТ",message:"Желаю всем технологам, чтобы в 2027 всё получалось с первой попытки — и в лаборатории, и в жизни."},
+  {ticket:"NY-327-2",university:"ЮЗГУ",message:"Юго-Западный привет! Пусть зима будет снежной, зачёты автоматом, а друзья рядом."},
+  {ticket:"NY-418-9",university:"БелГУ",message:"Белгородцы, с Новым годом! Тепла, добра и пятёрок. Пусть всё задуманное сбудется."},
+  {ticket:"NY-502-7",university:"ВГУ",message:"Воронеж, ты лучший! Желаю каждому студенту найти своё дело и людей, с которыми не страшно ничего."},
+  {ticket:"NY-633-4",university:"ЮЗГУ",message:"Пусть в новом году стипендия приходит вовремя, а будильник звонит чуть позже!"},
+  {ticket:"NY-745-8",university:"ВГУИТ",message:"Чтобы мандарины не кончались, а идеи для диплома приходили сами. С праздником!"},
+  {ticket:"NY-856-5",university:"БелГУ",message:"Всем, кто сейчас учится в праздники: вы справитесь. Отдохните, выдохните и загадайте желание."}
+];
+
+let items = SAMPLES.slice(), cur = 0, usingServer = false;
+const $ = s => document.querySelector(s);
+
+/* ---------- Битва вузов ---------- */
+function renderBattle(){
+  const cnt = {}; Object.keys(UNI).forEach(k=>cnt[k]=0);
+  items.forEach(i=>{ if(cnt[i.university]!==undefined) cnt[i.university]++; });
+  const max = Math.max(1,...MAIN.map(k=>cnt[k]));
+  $("#battle").innerHTML = "";
+  MAIN.forEach(k=>{
+    const d = document.createElement("div"); d.className="team"; d.style.setProperty("--c",UNI[k].c);
+    d.innerHTML = '<b></b><div class="n"></div><div class="bar"><i></i></div>';
+    d.querySelector("b").textContent = k;
+    d.querySelector(".n").textContent = cnt[k];
+    $("#battle").appendChild(d);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>d.querySelector("i").style.width = (cnt[k]/max*100)+"%"));
+  });
+  $("#other").textContent = "Другие вузы: " + cnt["Другой вуз"] + " шар.";
+}
+
+/* ---------- Ёлка ---------- */
+const NS = "http://www.w3.org/2000/svg";
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+function renderTree(){
+  const svg = $("#tree"); svg.innerHTML = "";
+  const shown = items.slice(-MAX_SHOWN), off = items.length - shown.length;
+  const n = shown.length, STEP = 40, X = 36;
+  const hw = r => 34 + r*24, y = r => 84 + r*STEP, cap = r => Math.max(1,Math.floor(2*(hw(r)-12)/X));
+  let R = 4, tot = 0;
+  for(;;R++){ tot=0; for(let r=0;r<R;r++) tot+=cap(r); if(tot>=n) break; }
+  if(R%2) R++;                                   // чётное число рядов → целые ярусы
+  tot=0; for(let r=0;r<R;r++) tot+=cap(r);
+  const W = 2*(hw(R-1)+44), H = y(R-1)+96, cx = W/2;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+
+  const defs = el("defs",{},svg);
+  Object.keys(UNI).forEach((k,i)=>{
+    const g = el("radialGradient",{id:"g"+i,cx:".35",cy:".3",r:".8"},defs);
+    el("stop",{offset:"0","stop-color":"#fff"},g); el("stop",{offset:".25","stop-color":UNI[k].f},g);
+    el("stop",{offset:".7","stop-color":UNI[k].c},g); el("stop",{offset:"1","stop-color":"#000","stop-opacity":".45"},g);
+  });
+  const fil = el("filter",{id:"gl",x:"-100%",y:"-100%",width:"300%",height:"300%"},defs);
+  el("feGaussianBlur",{stdDeviation:"5"},fil);
+
+  // ствол и ярусы
+  el("rect",{x:cx-14,y:y(R-1)+40,width:28,height:34,fill:"#5a3a22",rx:3},svg);
+  for(let t=R/2-1;t>=0;t--){
+    const top = t===0 ? 40 : y(2*t)-36, bot = y(2*t+1)+34;
+    const wt = t===0 ? 3 : hw(2*t)-6, wb = hw(2*t+1)+34;
+    el("path",{d:`M${cx-wt},${top} L${cx+wt},${top} L${cx+wb},${bot} Q${cx},${bot-14} ${cx-wb},${bot} Z`,
+      fill:t%2?"#0f4d3a":"#136148",stroke:"#2a8f6b","stroke-width":1.2,"stroke-linejoin":"round"},svg);
+  }
+  // звезда
+  el("path",{d:`M${cx},6 l7,16 17,2 -13,11 4,17 -15,-9 -15,9 4,-17 -13,-11 17,-2 z`,fill:"#ffd76a",filter:"drop-shadow(0 0 6px #ffd76a)",transform:`translate(0,-2) scale(1)`},svg);
+
+  // шарики
+  let idx = 0, done = 0;
+  for(let r=0;r<R && idx<n;r++){
+    const target = Math.min(cap(r), Math.round(n*(tot - (function(){let s=0;for(let q=r+1;q<R;q++)s+=cap(q);return s})())/tot) - idx);
+    const m = Math.max(0,Math.min(cap(r),target, n-idx));
+    const span = hw(r)-14;
+    for(let i=0;i<m;i++,idx++){
+      const bx = cx + (m===1?0:(-span + (i+.5)/m*2*span - 0)) + (m>1?0:0) + (r%2?6:-6)*(m>1?1:0)*0;
+      const by = y(r) + (i%2?7:-7);
+      mkBall(svg,off+idx,bx,by);
+    }
+  }
+  while(idx<n){ mkBall(svg,off+idx,cx+(idx%5-2)*30,y(R-1)+20); idx++; }
+}
+function mkBall(svg,i,x,y){
+  const it = items[i], k = UNI[it.university]?it.university:"Другой вуз", gi = Object.keys(UNI).indexOf(k);
+  const g = el("g",{class:"ball",tabindex:0,role:"button","aria-label":"Открыть поздравление "+(i+1)},svg);
+  el("circle",{class:"glow",cx:x,cy:y,r:15,fill:UNI[k].c,filter:"url(#gl)",opacity:.8},g);
+  el("rect",{x:x-3,y:y-19,width:6,height:6,fill:"#d9c27a",rx:1},g);
+  el("circle",{class:"b",cx:x,cy:y,r:12.5,fill:`url(#g${gi})`},g);
+  el("circle",{class:"ring",cx:x,cy:y,r:15},g);
+  g.style.animationDelay=(i*.37%3)+"s"; g.firstChild.style.animationDelay=(i*.37%3)+"s";
+  g.addEventListener("click",()=>openBall(i));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openBall(i)}});
+}
+
+/* ---------- Модальное окно ---------- */
+const modal = $("#modal"), note = $("#note");
+function paint(){
+  const it = items[cur], k = UNI[it.university]?it.university:"Другой вуз";
+  modal.style.setProperty("--c",UNI[k].c);
+  $("#nt").textContent = it.message;
+  $("#ns").textContent = "Студент " + (it.university==="Другой вуз"?"":it.university+" ") + "• #" + it.ticket;
+  $("#pos").textContent = (cur+1)+" / "+items.length;
+}
+function openBall(i){
+  cur = i; paint();
+  modal.classList.add("show");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    modal.classList.add("go");
+    setTimeout(()=>modal.classList.add("open"),650);
+  }));
+  $("#next").focus({preventScroll:true});
+}
+function closeBall(){
+  modal.classList.remove("open"); 
+  setTimeout(()=>{modal.classList.remove("go");setTimeout(()=>modal.classList.remove("show"),450)},350);
+}
+function step(d){
+  if(!modal.classList.contains("open")) return;
+  note.classList.add("sw");
+  setTimeout(()=>{cur=(cur+d+items.length)%items.length;paint();note.classList.remove("sw")},180);
+}
+$("#next").onclick=()=>step(1); $("#prev").onclick=()=>step(-1);
+$("#close").onclick=closeBall; $("#back").onclick=closeBall;
+$("#rand").onclick=()=>openBall(Math.floor(Math.random()*items.length));
+document.addEventListener("keydown",e=>{
+  if(!modal.classList.contains("show")) return;
+  if(e.key==="ArrowRight") step(1); else if(e.key==="ArrowLeft") step(-1); else if(e.key==="Escape") closeBall();
+});
+let tx=null;
+modal.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+modal.addEventListener("touchend",e=>{
+  if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; tx=null;
+  if(Math.abs(dx)>50) step(dx<0?1:-1);
+},{passive:true});
+
+/* ---------- Форма и билеты ---------- */
+const params = new URLSearchParams(location.search);
+const rawTicket = (params.get("ticket")||"").trim().toUpperCase().slice(0,24);
+function validTicket(t){const m=/^NY-(\d{3})-(\d)$/.exec(t);if(!m)return false;const n=+m[1];return n>=100&&(n*7+3)%10===+m[2]}
+const ticket = validTicket(rawTicket) ? rawTicket : "";
+const badTicket = !!rawTicket && !ticket;
+const TEST = "NY-999-6";
+const usedKey = "ny_used_tickets";
+const getUsed = () => { try{return JSON.parse(localStorage.getItem(usedKey)||"[]")}catch(e){return[]} };
+const setUsed = t => { try{const u=getUsed(); u.push(t); localStorage.setItem(usedKey,JSON.stringify(u))}catch(e){} };
+const isUsed = t => !(t===TEST && !SCRIPT_URL) && getUsed().includes(t);
+
+function renderJoin(){
+  const box = $("#join"); box.innerHTML = "";
+  if(!ticket){
+    box.className="panel center";
+    box.innerHTML = '<p>'+(badTicket?'Эта ссылка недействительна. ':'')+'Чтобы повесить свой шарик на ёлку и участвовать в розыгрыше, получи персональную ссылку в нашем боте ВКонтакте</p><a class="btn" target="_blank" rel="noopener"></a>';
+    const a = box.querySelector("a"); a.href = VK_GROUP; a.textContent = "Перейти в группу ВКонтакте";
+    return;
+  }
+  if(isUsed(ticket)){
+    box.className="panel center";
+    box.innerHTML = '<p class="ticket">Твой билет: <span></span></p><p>Этот билет уже использован. Твой шарик появится на ёлке после проверки.</p>';
+    box.querySelector("span").textContent = "#"+ticket; return;
+  }
+  box.className="panel";
+  box.innerHTML = `
+    <p class="ticket">Твой билет: <span></span></p>
+    <fieldset><legend>Твой вуз</legend><div class="unis"></div></fieldset>
+    <label for="txt" style="display:block;margin-bottom:6px;color:var(--mute)">Твоё поздравление</label>
+    <textarea id="txt" maxlength="${MAX_LEN}" placeholder="Напиши добрые слова студентам и преподавателям"></textarea>
+    <div class="count"><span id="cn">0</span> / ${MAX_LEN}</div>
+    <button class="btn" id="send" type="button">Повесить шарик на ёлку</button>
+    <div class="msg" id="msg"></div>`;
+  box.querySelector(".ticket span").textContent = "#"+ticket;
+  const wrap = box.querySelector(".unis");
+  Object.keys(UNI).forEach((k,i)=>{
+    const l = document.createElement("label"); l.style.setProperty("--c",UNI[k].c);
+    l.innerHTML = '<input type="radio" name="uni"><span></span>';
+    const inp = l.querySelector("input"); inp.value = k; if(i===0) inp.checked = true;
+    l.querySelector("span").textContent = k; wrap.appendChild(l);
+  });
+  $("#txt").addEventListener("input",e=>{$("#cn").textContent=e.target.value.length});
+  $("#send").onclick = submit;
+}
+
+async function submit(){
+  const msgEl = $("#msg"), btn = $("#send");
+  const university = document.querySelector('input[name=uni]:checked').value;
+  const message = $("#txt").value.trim().slice(0,MAX_LEN);
+  if(!validTicket(ticket)){ msgEl.textContent="Билет недействителен. Получи новую ссылку в боте ВКонтакте."; return; }
+  if(message.length<5){ msgEl.textContent="Напиши хотя бы пару слов (от 5 символов)."; return; }
+  btn.disabled = true; msgEl.textContent = "Вешаем шарик…";
+  try{
+    if(!SCRIPT_URL){                            // демо-режим без таблицы
+      items.push({ticket,university,message}); setUsed(ticket);
+      renderBattle(); renderTree();
+      msgEl.textContent = "Демо-режим: шарик повешен только у тебя на экране."; 
+      setTimeout(renderJoin,1800); return;
+    }
+    const r = await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({ticket,university,message})});
+    const d = await r.json();
+    if(d.status==="ok"){ setUsed(ticket); msgEl.textContent="Готово! Шарик появится на ёлке после проверки модератором."; setTimeout(renderJoin,2200); }
+    else if(d.status==="duplicate"){ setUsed(ticket); renderJoin(); }
+    else { msgEl.textContent="Не получилось отправить. Проверь текст и попробуй ещё раз."; btn.disabled=false; }
+  }catch(e){
+    msgEl.textContent="Нет связи с сервером. Проверь интернет и нажми кнопку ещё раз."; btn.disabled=false;
+  }
+}
+
+$("#testBtn").onclick=()=>{ location.search = "?ticket="+TEST; };
+
+/* ---------- Загрузка данных ---------- */
+async function load(){
+  if(!SCRIPT_URL) return;
+  try{
+    const r = await fetch(SCRIPT_URL); const d = await r.json();
+    if(Array.isArray(d)){ items = d.map(x=>({ticket:String(x.ticket),university:String(x.university),message:String(x.message)})); usingServer=true; }
+  }catch(e){ /* оставляем тестовые поздравления */ }
+  renderBattle(); renderTree();
+}
+
+/* ---------- Снег (лёгкий, canvas) ---------- */
+(function(){
+  const c = $("#snow"), x = c.getContext("2d");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let w,h,f=[]; const N = innerWidth<640 ? 35 : 70;
+  function size(){ const d=Math.min(devicePixelRatio||1,2); w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0) }
+  size(); addEventListener("resize",size);
+  for(let i=0;i<N;i++) f.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.8,v:Math.random()*.7+.3,s:Math.random()*Math.PI*2});
+  let run = true; document.addEventListener("visibilitychange",()=>{run=!document.hidden; if(run) tick()});
+  function tick(){
+    if(!run) return;
+    x.clearRect(0,0,w,h); x.fillStyle="rgba(255,255,255,.8)"; x.beginPath();
+    f.forEach(p=>{ p.y+=p.v; p.s+=.01; p.x+=Math.sin(p.s)*.4; if(p.y>h+5){p.y=-5;p.x=Math.random()*w}
+      x.moveTo(p.x+p.r,p.y); x.arc(p.x,p.y,p.r,0,6.283) });
+    x.fill(); requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+renderBattle(); renderTree(); renderJoin(); load();
+</script>
+</body>
+</html>
